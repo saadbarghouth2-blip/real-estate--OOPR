@@ -1,0 +1,62 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2357,
+          30.0444
+        ]
+      },
+      "properties": {
+        "id": "p1",
+        "name": "شقة وسط البلد",
+        "price": 950000,
+        "area": 140,
+        "beds": 3,
+        "type": "Apartment",
+        "image": "https://placehold.co/400x300?text=p1"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2401,
+          30.05
+        ]
+      },
+      "properties": {
+        "id": "p2",
+        "name": "فيلا مدينة نصر",
+        "price": 2200000,
+        "area": 280,
+        "beds": 5,
+        "type": "Villa",
+        "image": "https://placehold.co/400x300?text=p2"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.289,
+          30.034
+        ]
+      },
+      "properties": {
+        "id": "p3",
+        "name": "شقة الزمالك",
+        "price": 1500000,
+        "area": 170,
+        "beds": 3,
+        "type": "Apartment",
+        "image": "https://placehold.co/400x300?text=p3"
+      }
+    }
+  ]
+}

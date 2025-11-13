@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ar"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>ArcGIS Example</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.26/esri/themes/light/main.css">
+<style>body{margin:0;font-family:Arial}#viewDiv{height:80vh}</style>
+</head><body>
+<h2 style="text-align:center">ArcGIS JS API — Basic Example</h2>
+<div id="viewDiv"></div>
+<script src="https://js.arcgis.com/4.26/"></script>
+<script>
+require(['esri/Map','esri/views/MapView','esri/Graphic','esri/layers/GraphicsLayer'], function(Map,MapView,Graphic,GraphicsLayer){
+  const map = new Map({basemap:'streets'});
+  const view = new MapView({container:'viewDiv', map:map, center:[31.2357,30.0444], zoom:11});
+  const gl = new GraphicsLayer();
+  map.add(gl);
+  fetch('../../data/properties_small.geojson').then(r=>r.json()).then(g=>{
+    g.features.forEach(f=>{
+      const coords = f.geometry.coordinates;
+      const p = f.properties;
+      const point = {type:'point', longitude:coords[0], latitude:coords[1]};
+      const graphic = new Graphic({geometry:point, symbol:{type:'simple-marker', color:'blue', size:8}, attributes:p, popupTemplate:{title:p.name, content:`<b>${p.type}</b><br/>${p.area} m²<br/>$${p.price}`} });
+      gl.add(graphic);
+    });
+  });
+});
+</script></body></html>

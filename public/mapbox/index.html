@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ar"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Mapbox Example</title>
+<link href='https://api.tiles.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css' rel='stylesheet' />
+<style>body{margin:0;font-family:Arial}#map{height:80vh}</style>
+</head><body>
+<h2 style="text-align:center">Mapbox — Public Example (add YOUR_MAPBOX_TOKEN)</h2>
+<div id="map"></div>
+<script src='https://api.tiles.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js'></script>
+<script>
+// NOTE: Replace 'YOUR_MAPBOX_TOKEN' with your Mapbox token to see the map
+mapboxgl.accessToken = 'YOUR_MAPBOX_TOKEN';
+const map = new mapboxgl.Map({ container:'map', style:'mapbox://styles/mapbox/streets-v11', center:[31.2357,30.0444], zoom:12 });
+fetch('../../data/properties_small.geojson').then(r=>r.json()).then(g=>{
+  g.features.forEach(f=>{
+    const c = f.geometry.coordinates;
+    const p = f.properties;
+    const el = document.createElement('div'); el.style.background='red'; el.style.width='12px'; el.style.height='12px'; el.style.borderRadius='50%';
+    new mapboxgl.Marker(el).setLngLat([c[0],c[1]]).setPopup(new mapboxgl.Popup().setHTML(`<b>${p.name}</b><br/>${p.type} • ${p.area} m²<br/>$${p.price.toLocaleString()}`)).addTo(map);
+  });
+});
+</script></body></html>
